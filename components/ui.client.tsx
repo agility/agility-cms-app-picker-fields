@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react"
  * An icon rendered as inline SVG, so it takes its color from CSS.
  *
  * The grid uses plain <img> because it draws hundreds of icons at once and only
- * needs them to be black. This is for the few places where an icon has to sit
+ * needs them in one colour (black, inverted in dark mode: .icon-img in globals.css). This is for the few places where an icon has to sit
  * inside colored UI — the field's own preview, the modal's selection bar —
  * and match it.
  */

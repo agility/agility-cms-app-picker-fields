@@ -52,7 +52,7 @@ export const IconField = ({ library }: { library: IconLibrary }) => {
 		<div ref={containerRef} className="p-1">
 			<FieldGate initializing={initializing} title={`${library.label} icon picker`}>
 				{selection ? (
-					<div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-white p-2.5">
+					<div className="flex items-center gap-3 rounded-lg border border-gray-200 bg-surface p-2.5">
 						<div
 							className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-md border ${
 								missing ? "border-dashed border-amber-300 bg-amber-50" : "border-gray-200 bg-gray-50"
@@ -93,7 +93,7 @@ export const IconField = ({ library }: { library: IconLibrary }) => {
 									onClick={browse}
 									onFocus={onFocus}
 									onBlur={onBlur}
-									className="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+									className="rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
 								>
 									Change
 								</button>
@@ -118,7 +118,7 @@ export const IconField = ({ library }: { library: IconLibrary }) => {
 						onFocus={onFocus}
 						onBlur={onBlur}
 						disabled={readOnly}
-						className="flex w-full items-center gap-3 rounded-lg border border-dashed border-gray-300 bg-white p-2.5 text-left hover:border-brand-400 hover:bg-brand-50/40 focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-gray-300 disabled:hover:bg-white"
+						className="flex w-full items-center gap-3 rounded-lg border border-dashed border-gray-300 bg-surface p-2.5 text-left hover:border-brand-400 hover:bg-brand-50/40 focus:ring-2 focus:ring-brand-500 focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-gray-300 disabled:hover:bg-surface"
 					>
 						<span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md border border-dashed border-gray-300 text-gray-400">
 							<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="h-5 w-5">

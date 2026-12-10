@@ -12,6 +12,13 @@
 	--color-brand-700: #5519b5;
 	--color-brand-800: #471694;
 	--color-brand-900: #3b1578;
+
+	/* The field and modal panels. Not `white`: the colour picker's handles must stay white in dark mode. */
+	--color-surface: #ffffff;
+
+	/* The checkerboard behind a partly transparent colour. */
+	--color-alpha-square: #d4d4d8;
+	--color-alpha-base: #ffffff;
 }
 
 /*
@@ -38,15 +45,80 @@ body {
 /* The checkerboard behind a partly transparent color, so alpha is visible. */
 .alpha-grid {
 	background-image:
-		linear-gradient(45deg, #d4d4d8 25%, transparent 25%),
-		linear-gradient(-45deg, #d4d4d8 25%, transparent 25%),
-		linear-gradient(45deg, transparent 75%, #d4d4d8 75%),
-		linear-gradient(-45deg, transparent 75%, #d4d4d8 75%);
+		linear-gradient(45deg, var(--color-alpha-square) 25%, transparent 25%),
+		linear-gradient(-45deg, var(--color-alpha-square) 25%, transparent 25%),
+		linear-gradient(45deg, transparent 75%, var(--color-alpha-square) 75%),
+		linear-gradient(-45deg, transparent 75%, var(--color-alpha-square) 75%);
 	background-size: 12px 12px;
 	background-position:
 		0 0,
 		0 6px,
 		6px -6px,
 		-6px 0px;
-	background-color: #fff;
+	background-color: var(--color-alpha-base);
+}
+
+/*
+ * The Manager App's look (PROD-3556). App SDK 2.6 puts data-mode (light | dark), data-primary (purple | blue) and
+ * data-theme (classic | 2026) on <html> when the Manager App sends a theme. With none set (an older Manager App,
+ * or outside Agility) the app keeps the colours above. These rules are unlayered, so they beat Tailwind's
+ * @layer theme defaults. Dark uses Plenum 2.8's dark greys; each brand shade keeps its one role here
+ * (50 selected tint, 400/500 hover and focus, 600 fill under white text, 700 text), so dark remaps it by role.
+ */
+[data-primary="blue"] {
+	--color-brand-50: rgb(238 244 255);
+	--color-brand-100: rgb(217 230 254);
+	--color-brand-200: rgb(188 210 253);
+	--color-brand-300: rgb(143 178 251);
+	--color-brand-400: rgb(92 141 248);
+	--color-brand-500: rgb(44 106 242);
+	--color-brand-600: rgb(26 86 219);
+	--color-brand-700: rgb(21 68 174);
+	--color-brand-800: rgb(21 58 139);
+	--color-brand-900: rgb(22 51 110);
+}
+
+[data-mode="dark"] {
+	color-scheme: dark;
+	--color-surface: rgb(24 25 28);
+	--color-gray-50: rgb(31 32 35);
+	--color-gray-100: rgb(38 39 43);
+	--color-gray-200: rgb(48 50 55);
+	--color-gray-300: rgb(112 116 124);
+	--color-gray-400: rgb(139 144 153);
+	--color-gray-500: rgb(163 168 177);
+	--color-gray-600: rgb(185 189 197);
+	--color-gray-700: rgb(205 208 214);
+	--color-gray-800: rgb(225 227 231);
+	--color-gray-900: rgb(238 240 242);
+	--color-brand-50: rgb(37 25 66);
+	--color-brand-400: #b7a1f7;
+	--color-brand-500: #9673f1;
+	--color-brand-600: #6528d8;
+	--color-brand-700: #b7a1f7;
+	--color-amber-50: rgb(48 38 20);
+	--color-amber-300: rgb(146 104 30);
+	--color-amber-500: rgb(251 191 36);
+	--color-amber-700: rgb(252 211 77);
+	--color-red-50: rgb(50 30 33);
+	--color-red-200: rgb(80 36 38);
+	--color-red-800: rgb(254 202 202);
+	--color-alpha-square: rgb(58 60 66);
+	--color-alpha-base: rgb(38 39 43);
+}
+
+/*
+ * The icon grid draws each icon as a plain <img> of a single-colour SVG (black, since an <img> can't take
+ * currentColor), so dark mode inverts it to the dark text colour instead. Every library's glyphs are one colour.
+ */
+[data-mode="dark"] .icon-img {
+	filter: invert(0.93);
+}
+
+[data-mode="dark"][data-primary="blue"] {
+	--color-brand-50: rgb(23 33 56);
+	--color-brand-400: rgb(143 178 251);
+	--color-brand-500: rgb(92 141 248);
+	--color-brand-600: rgb(26 86 219);
+	--color-brand-700: rgb(143 178 251);
 }

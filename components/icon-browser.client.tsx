@@ -117,7 +117,7 @@ const Browser = ({ library: libraryID, initialValue }: { library: IconLibraryID;
 	const visible = results.slice(0, limit)
 
 	return (
-		<div className="flex h-screen flex-col bg-white">
+		<div className="flex h-screen flex-col bg-surface">
 			<div className="shrink-0 border-b border-gray-200 px-5 pt-4 pb-3">
 				<div className="relative">
 					<svg
@@ -198,7 +198,7 @@ const Browser = ({ library: libraryID, initialValue }: { library: IconLibraryID;
 											height={24}
 											loading="lazy"
 											decoding="async"
-											className="h-6 w-6"
+											className="icon-img h-6 w-6"
 										/>
 										<span className="w-full truncate text-center text-[10px] leading-tight text-gray-500 group-hover:text-gray-700">
 											{label}
@@ -244,7 +244,7 @@ const Browser = ({ library: libraryID, initialValue }: { library: IconLibraryID;
 					<button
 						type="button"
 						onClick={() => resolve({ cancelled: true })}
-						className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
+						className="rounded-md border border-gray-300 bg-surface px-3 py-1.5 text-sm font-medium text-gray-700 hover:bg-gray-50"
 					>
 						Cancel
 					</button>

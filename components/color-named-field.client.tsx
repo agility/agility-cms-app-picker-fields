@@ -63,7 +63,7 @@ export const ColorNamedField = () => {
 	return (
 		<div ref={containerRef} className="p-1">
 			<FieldGate initializing={initializing} title="Named color picker">
-				<div className="rounded-lg border border-gray-200 bg-white">
+				<div className="rounded-lg border border-gray-200 bg-surface">
 					<div className="flex items-center gap-2.5 p-2.5">
 						<span
 							className={`h-9 w-9 shrink-0 rounded-md border ${
@@ -106,7 +106,7 @@ export const ColorNamedField = () => {
 									onFocus={onFocus}
 									onBlur={onBlur}
 									aria-expanded={open}
-									className="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+									className="rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
 								>
 									{open ? "Done" : value ? "Change" : "Pick"}
 								</button>

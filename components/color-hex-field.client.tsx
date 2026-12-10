@@ -118,7 +118,7 @@ export const ColorHexField = () => {
 	return (
 		<div ref={containerRef} className="p-1">
 			<FieldGate initializing={initializing} title="Hex color picker">
-				<div className="rounded-lg border border-gray-200 bg-white">
+				<div className="rounded-lg border border-gray-200 bg-surface">
 					<div className="flex items-center gap-2.5 p-2.5">
 						<button
 							type="button"
@@ -158,7 +158,7 @@ export const ColorHexField = () => {
 										onClick={pickFromScreen}
 										title="Pick a color from the screen"
 										aria-label="Pick a color from the screen"
-										className="rounded-md border border-gray-300 bg-white p-1.5 text-gray-600 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+										className="rounded-md border border-gray-300 bg-surface p-1.5 text-gray-600 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
 									>
 										<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="h-4 w-4">
 											<path strokeLinecap="round" strokeLinejoin="round" d="m16 4 4 4M18 6 8.5 15.5 5 19l-1 1 1 1 1-1 3.5-3.5L19 7" />
@@ -177,7 +177,7 @@ export const ColorHexField = () => {
 								<button
 									type="button"
 									onClick={() => setOpen((o) => !o)}
-									className="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
+									className="rounded-md border border-gray-300 bg-surface px-2.5 py-1.5 text-xs font-medium text-gray-700 hover:bg-gray-50 focus:ring-2 focus:ring-brand-500 focus:outline-none"
 								>
 									{open ? "Done" : "Pick"}
 								</button>

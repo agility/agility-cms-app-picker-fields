@@ -1,5 +1,6 @@
 "use client"
 
+import { applyAgilityTheme, type IAppTheme } from "@agility/app-sdk"
 import { useCallback, useEffect, useRef, useState } from "react"
 import manifest from "@/public/.well-known/agility-app.json"
 
@@ -39,6 +40,19 @@ export const DevHost = () => {
 	const [height, setHeight] = useState(60)
 	const [focused, setFocused] = useState(false)
 	const [log, setLog] = useState<string[]>([])
+
+	// ?theme=classic | light2026 | dark2026 sends that look, as the Manager App does, and paints this page with it.
+	// No parameter: no theme, like an older Manager App.
+	const [theme] = useState<IAppTheme | null>(() => {
+		if (typeof window === "undefined") return null
+		const looks: Record<string, IAppTheme> = {
+			classic: { colours: "classic", primary: "purple", mode: "light" },
+			light2026: { colours: "2026", primary: "blue", mode: "light" },
+			dark2026: { colours: "2026", primary: "blue", mode: "dark" }
+		}
+		return looks[new URLSearchParams(window.location.search).get("theme") ?? ""] ?? null
+	})
+	useEffect(() => applyAgilityTheme(theme), [theme])
 
 	const [modal, setModal] = useState<{ name: string; title: string; props: any; closeModalID: string } | null>(null)
 
@@ -103,6 +117,7 @@ export const DevHost = () => {
 							app: { appID: APP_ID, configuration: {} },
 							instance: { guid: "dev-guid", websiteName: "Dev Instance" },
 							locale: "en-us",
+							...(theme ? { theme } : {}),
 							...extra
 						}
 					})
@@ -204,7 +219,7 @@ export const DevHost = () => {
 						))}
 					</div>
 
-					<div className={`rounded-xl border-2 bg-white p-3 ${focused ? "border-brand-400" : "border-gray-200"}`}>
+					<div className={`rounded-xl border-2 bg-surface p-3 ${focused ? "border-brand-400" : "border-gray-200"}`}>
 						<div className="mb-1.5 text-xs font-medium text-gray-500">
 							{field?.label} <span className="text-gray-400">· /fields/{fieldName}</span>
 						</div>
@@ -218,7 +233,7 @@ export const DevHost = () => {
 						/>
 					</div>
 
-					<div className="mt-3 rounded-lg bg-gray-900 p-3 font-mono text-xs break-all text-green-300">
+					<div className="mt-3 rounded-lg bg-black p-3 font-mono text-xs break-all text-green-300">
 						<span className="text-gray-500">stored value = </span>
 						{value ? JSON.stringify(value) : <span className="text-gray-500">&quot;&quot; (empty)</span>}
 					</div>
@@ -257,7 +272,7 @@ export const DevHost = () => {
 
 			{modal && (
 				<div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 p-6">
-					<div className="flex h-[calc(100vh-120px)] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-white shadow-2xl">
+					<div className="flex h-[calc(100vh-120px)] w-full max-w-4xl flex-col overflow-hidden rounded-xl bg-surface shadow-2xl">
 						<div className="flex shrink-0 items-center justify-between border-b border-gray-200 px-4 py-2.5">
 							<span className="text-sm font-semibold text-gray-900">{modal.title}</span>
 							<button
